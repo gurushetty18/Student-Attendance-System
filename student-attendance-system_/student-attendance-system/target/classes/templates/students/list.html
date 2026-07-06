@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Students</h2>
+        <a href="/students/new" class="btn btn-primary">+ Add Student</a>
+    </div>
+
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+            <th>Photo</th>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="student : ${students}">
+            <td>
+                <img th:if="${student.photoPath}" th:src="@{'/uploads/' + ${student.photoPath}}"
+                     width="48" height="48" style="object-fit:cover;border-radius:50%;" alt="photo"/>
+                <span th:unless="${student.photoPath}" class="text-muted">No photo</span>
+            </td>
+            <td th:text="${student.rollNumber}"></td>
+            <td th:text="${student.name}"></td>
+            <td th:text="${student.className}"></td>
+            <td th:text="${student.email}"></td>
+            <td th:text="${student.phone}"></td>
+            <td class="text-nowrap">
+                <a th:href="@{'/students/' + ${student.id}}" class="btn btn-sm btn-info">View</a>
+                <a th:href="@{'/students/' + ${student.id} + '/edit'}" class="btn btn-sm btn-warning">Edit</a>
+                <a th:href="@{'/attendance/history/' + ${student.id}}" class="btn btn-sm btn-secondary">History</a>
+                <a th:href="@{'/students/' + ${student.id} + '/delete'}" class="btn btn-sm btn-danger"
+                   onclick="return confirm('Delete this student and all their attendance records?')">Delete</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(students)}">
+            <td colspan="7" class="text-center text-muted">No students yet. Click "Add Student" to get started.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

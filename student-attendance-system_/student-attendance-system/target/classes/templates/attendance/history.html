@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance History</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+
+<div class="container">
+    <h2 th:text="'Attendance History — ' + ${student.name} + ' (' + ${student.rollNumber} + ')'"></h2>
+
+    <table class="table table-bordered">
+        <thead class="table-light">
+        <tr>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="record : ${records}">
+            <td th:text="${record.attendanceDate}"></td>
+            <td>
+                <span class="badge"
+                      th:classappend="${record.status.name() == 'PRESENT'} ? 'bg-success' : (${record.status.name() == 'LATE'} ? 'bg-warning' : 'bg-danger')"
+                      th:text="${record.status}"></span>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(records)}">
+            <td colspan="2" class="text-center text-muted">No attendance records yet.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a href="/students" class="btn btn-outline-secondary">Back to Students</a>
+    <a th:href="@{'/attendance/monthly-report/result?studentId=' + ${student.id} + '&year=' + ${#dates.year(#dates.createNow())} + '&month=' + ${#dates.month(#dates.createNow())}}"
+       class="btn btn-secondary">View Monthly %</a>
+</div>
+</body>
+</html>

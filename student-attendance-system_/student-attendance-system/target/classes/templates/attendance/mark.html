@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mark Attendance</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+
+<div class="container">
+    <h2>Mark Attendance</h2>
+
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+
+    <form method="get" action="/attendance/mark" class="row g-2 mb-3">
+        <div class="col-auto">
+            <input type="date" name="date" class="form-control" th:value="${selectedDate}">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">Change Date</button>
+        </div>
+    </form>
+
+    <form method="post" action="/attendance/mark">
+        <input type="hidden" name="attendanceDate" th:value="${selectedDate}">
+
+        <table class="table table-bordered">
+            <thead class="table-light">
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th th:each="status : ${statuses}" th:text="${status}"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="student : ${students}">
+                <td th:text="${student.rollNumber}"></td>
+                <td th:text="${student.name}"></td>
+                <td th:each="status : ${statuses}" class="text-center">
+                    <input type="radio" th:name="'status_' + ${student.id}" th:value="${status}"
+                           th:checked="${status.name() == 'PRESENT'}">
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(students)}">
+                <td colspan="5" class="text-center text-muted">No students found. Add students first.</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-success" th:if="${not #lists.isEmpty(students)}">Save Attendance</button>
+    </form>
+</div>
+</body>
+</html>

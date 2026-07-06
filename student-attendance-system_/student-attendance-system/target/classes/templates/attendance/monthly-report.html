@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Monthly Attendance Report</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+
+<div class="container">
+    <h2>Monthly Attendance Percentage</h2>
+
+    <form method="get" action="/attendance/monthly-report/result" class="row g-2 mb-4 align-items-end">
+        <div class="col-auto">
+            <label class="form-label d-block">Student</label>
+            <select name="studentId" class="form-select" required>
+                <option value="">Select student</option>
+                <option th:each="s : ${students}" th:value="${s.id}"
+                        th:selected="${student != null and student.id == s.id}"
+                        th:text="${s.name} + ' (' + ${s.rollNumber} + ')'"></option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <label class="form-label d-block">Year</label>
+            <input type="number" name="year" class="form-control" th:value="${currentYear}" min="2000" max="2100">
+        </div>
+        <div class="col-auto">
+            <label class="form-label d-block">Month</label>
+            <input type="number" name="month" class="form-control" th:value="${currentMonth}" min="1" max="12">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Get Report</button>
+        </div>
+    </form>
+
+    <div th:if="${student}" class="alert alert-info">
+        <h4 th:text="${student.name} + ' — ' + ${month} + '/' + ${year}"></h4>
+        <p class="mb-0">Attendance Percentage:
+            <strong th:text="${#numbers.formatDecimal(percentage, 1, 2)} + '%'"></strong>
+        </p>
+    </div>
+</div>
+</body>
+</html>

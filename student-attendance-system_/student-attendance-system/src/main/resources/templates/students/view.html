@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Details</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+
+<div class="container">
+    <h2 th:text="${student.name}"></h2>
+    <div class="row">
+        <div class="col-md-3">
+            <img th:if="${student.photoPath}" th:src="@{'/uploads/' + ${student.photoPath}}"
+                 class="img-fluid rounded" alt="Student photo"/>
+            <div th:unless="${student.photoPath}" class="text-muted">No photo uploaded</div>
+        </div>
+        <div class="col-md-9">
+            <p><strong>Roll No:</strong> <span th:text="${student.rollNumber}"></span></p>
+            <p><strong>Class:</strong> <span th:text="${student.className}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${student.email}"></span></p>
+            <p><strong>Phone:</strong> <span th:text="${student.phone}"></span></p>
+
+            <a th:href="@{'/attendance/history/' + ${student.id}}" class="btn btn-secondary">Attendance History</a>
+            <a th:href="@{'/students/' + ${student.id} + '/edit'}" class="btn btn-warning">Edit</a>
+            <a href="/students" class="btn btn-outline-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

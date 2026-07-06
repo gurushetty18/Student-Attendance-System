@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${student.id} != null ? 'Edit Student' : 'Add Student'"></title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+
+<div class="container" style="max-width: 600px;">
+    <h2 th:text="${student.id} != null ? 'Edit Student' : 'Add Student'"></h2>
+
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <form th:action="${student.id} != null ? @{'/students/' + ${student.id}} : @{/students}"
+          th:object="${student}" method="post" enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" th:field="*{name}">
+            <span class="text-danger small" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Roll Number</label>
+            <input type="text" class="form-control" th:field="*{rollNumber}">
+            <span class="text-danger small" th:if="${#fields.hasErrors('rollNumber')}" th:errors="*{rollNumber}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Class</label>
+            <input type="text" class="form-control" th:field="*{className}" placeholder="e.g. 10-A">
+            <span class="text-danger small" th:if="${#fields.hasErrors('className')}" th:errors="*{className}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" th:field="*{email}">
+            <span class="text-danger small" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input type="text" class="form-control" th:field="*{phone}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Photo</label>
+            <input type="file" name="photo" class="form-control" accept="image/*">
+            <div th:if="${student.photoPath}" class="mt-2">
+                <img th:src="@{'/uploads/' + ${student.photoPath}}" width="70" style="border-radius:8px;">
+                <small class="d-block text-muted">Current photo — choose a new file to replace it</small>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a href="/students" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
